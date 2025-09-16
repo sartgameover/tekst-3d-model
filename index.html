@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструмент преобразования Текста в 3D</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body class="bg-gray-900 text-gray-200 font-sans antialiased">
+
+    <div id="app" class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8">
+        <main class="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">
+            
+            <!-- Left Panel: Input -->
+            <div class="flex-1 lg:max-w-md flex flex-col gap-6">
+                <div class="space-y-3">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Инструмент преобразования Текста в 3D</h1>
+                    <p class="text-gray-400 max-w-prose">
+                        1. Введите описание объекта. <br>
+                        2. Нажмите кнопку генерации. <br>
+                        3. Дождитесь появления 2D-изображения и затем 3D-модели.
+                    </p>
+                </div>
+                
+                <div class="flex flex-col gap-4 h-full">
+                    <textarea id="prompt-input" 
+                              class="w-full flex-grow bg-gray-800 border border-gray-700 rounded-lg p-4 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300 resize-none" 
+                              placeholder="Например: 'красный спортивный автомобиль в стиле киберпанк'"></textarea>
+                    
+                    <button id="generate-btn" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/50 transition-all duration-300 flex items-center justify-center gap-2">
+                        <i data-lucide="wand-2" class="w-5 h-5"></i>
+                        <span>Сгенерировать 3D-модель</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Output -->
+            <div class="flex-1 grid grid-rows-2 gap-8">
+                <!-- 2D Image Container -->
+                <div class="flex flex-col gap-3">
+                    <h2 class="text-lg font-semibold text-gray-300">Промежуточное 2D-изображение</h2>
+                    <div id="image-container" class="w-full h-full bg-gray-800/50 border-2 border-dashed border-gray-700 rounded-xl flex items-center justify-center">
+                         <div class="text-center text-gray-500">
+                            <i data-lucide="image" class="w-10 h-10 mx-auto"></i>
+                            <p class="mt-2 text-sm">Здесь появится 2D-изображение</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Model Container -->
+                <div class="flex flex-col gap-3">
+                    <h2 class="text-lg font-semibold text-gray-300">Финальная 3D-модель</h2>
+                    <div id="model-container" class="w-full h-full bg-gray-800/50 border-2 border-dashed border-gray-700 rounded-xl flex items-center justify-center">
+                        <div class="text-center text-gray-500">
+                            <i data-lucide="box" class="w-10 h-10 mx-auto"></i>
+                            <p class="mt-2 text-sm">Здесь появится 3D-модель</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
